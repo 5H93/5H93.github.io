@@ -682,6 +682,7 @@ td strong { font-weight: 700; }
   text-decoration: none;
 }
 .affil .go:hover { border-color: var(--brand); color: var(--brand); }
+.affil .go + .go { margin-top: 8px; }
 
 .disclosure {
   margin: 14px 0 0;
