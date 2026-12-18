@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>호치민 환율·여행 경비·소싱 원가 계산기 (무료) | 호치민 생활노트</title>
+<meta name="description" content="베트남 동(VND)과 원화를 바로 바꾸는 환율 계산기, 인원·일수별 호치민 여행 경비 계산기, 베트남 사입 원가와 마진을 계산하는 소싱 계산기를 무료로 씁니다. 2026년 12월 환율 기준.">
+<meta name="author" content="호치민 생활노트">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://5h93.github.io/calculator.html">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="호치민 생활노트">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="호치민 환율·여행 경비·소싱 원가 계산기">
+<meta property="og:description" content="동↔원 환율, 인원·일수별 여행 경비, 사입 원가와 마진까지 한 페이지에서 바로 계산합니다.">
+<meta property="og:url" content="https://5h93.github.io/calculator.html">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#fbf8f3">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23b8382a'/%3E%3Ctext x='16' y='22' font-family='system-ui,sans-serif' font-size='13' font-weight='700' fill='%23fff' text-anchor='middle'%3EHCM%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "호치민 환율·여행 경비·소싱 원가 계산기",
+  "url": "https://5h93.github.io/calculator.html",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "웹 브라우저",
+  "inLanguage": "ko",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "description": "베트남 동과 원화 환율 계산, 호치민 여행 경비 계산, 베트남 사입 원가와 마진 계산을 한 페이지에서 제공합니다."
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 바로 가기</a>
+
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="index.html"><span class="brand-mark">HCM</span> 호치민 생활노트</a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="restaurants.html">맛집</a>
+      <a href="living.html">여행·생활</a>
+      <a href="calculator.html" aria-current="page">계산기</a>
+      <a href="about.html">소개</a>
+    </nav>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="다크 모드로 전환">☾</button>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="page-head">
+    <div class="wrap">
+      <span class="eyebrow">무료 계산기</span>
+      <h1>호치민 환율·경비·소싱 계산기</h1>
+      <p>
+        100동이 몇 원인지 헷갈릴 때, 여행 경비를 미리 잡을 때, 베트남에서 사입해 마진을 볼 때.
+        세 가지를 한 페이지에 담았습니다. 입력한 값은 이 브라우저에만 저장되고 어디로도 보내지 않습니다.
+      </p>
+      <div class="meta">
+        <span>2026년 12월 18일 환율 기준</span>
+        <span>1동 ≈ 0.0515원</span>
+        <span>입력값 자동 저장</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       [광고 자리 · 계산기 상단]
+       <ins class="adsbygoogle" style="display:block"
+            data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+            data-ad-slot="7777777777"
+            data-ad-format="auto"
+            data-full-width-responsive="true"></ins>
+       <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+       ============================================================ -->
+  <aside class="ad-slot" aria-label="광고">
+    <div class="ad-box"><strong>광고 영역</strong>애드센스 승인 후 이 자리에 배너가 들어갑니다.</div>
+  </aside>
+
+  <section class="section" style="padding-top:6px;">
+    <div class="wrap">
+      <div class="calc-shell">
+
+        <div class="calc-rate">
+          <label for="ratePer100">적용 환율 — 100동당 원</label>
+          <input id="ratePer100" type="number" step="0.01" min="0" inputmode="decimal" value="5.15" aria-describedby="rateNote">
+          <p id="rateNote">2026년 12월 18일 기준 1동 ≈ 0.0515원 (1원 ≈ 19.4동). 직접 바꿔 넣으면 아래 계산에 바로 반영됩니다.</p>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="계산기 선택">
+          <button class="tab" role="tab" id="tab-rate" aria-controls="panel-rate" aria-selected="true" data-tab="rate" type="button">환율 계산기</button>
+          <button class="tab" role="tab" id="tab-trip" aria-controls="panel-trip" aria-selected="false" data-tab="trip" type="button">여행 경비</button>
+          <button class="tab" role="tab" id="tab-src" aria-controls="panel-src" aria-selected="false" data-tab="src" type="button">소싱 원가·마진</button>
+        </div>
+
+        <!-- ============ 환율 ============ -->
+        <section class="panel" id="panel-rate" role="tabpanel" aria-labelledby="tab-rate" tabindex="0">
+          <div class="calc-grid">
+            <div>
+              <div class="field">
+                <label for="vndIn">베트남 동 (VND)</label>
+                <input id="vndIn" type="number" inputmode="numeric" step="1000" value="100000">
+              </div>
+              <div class="chips">
+                <button class="chip" type="button" data-vnd="20000">20,000동</button>
+                <button class="chip" type="button" data-vnd="50000">50,000동</button>
+                <button class="chip" type="button" data-vnd="100000">100,000동</button>
+                <button class="chip" type="button" data-vnd="500000">500,000동</button>
+                <button class="chip" type="button" data-vnd="1000000">1,000,000동</button>
+              </div>
+              <div class="field" style="margin-top:14px;">
+                <label for="krwIn">한국 원 (KRW)</label>
+                <input id="krwIn" type="number" inputmode="numeric" step="1000" value="5150">
+              </div>
+              <p class="disclosure">두 칸 중 아무 곳에나 넣으면 반대쪽이 자동으로 바뀝니다.</p>
+            </div>
+
+            <div>
+              <div class="result">
+                <div class="r-label">환산 결과</div>
+                <div class="r-big" id="rateBig">5,150원</div>
+                <div class="r-sub" id="rateSub">100,000동 = 5,150원</div>
+                <div class="rows">
+                  <div class="row"><span class="k">1동</span><span class="v" id="perDong">0.0515원</span></div>
+                  <div class="row"><span class="k">1,000원</span><span class="v" id="perThousand">19,417동</span></div>
+                  <div class="row"><span class="k">1만 원</span><span class="v" id="perTenThousand">194,175동</span></div>
+                </div>
+              </div>
+
+              <div class="table-wrap" style="margin-top:14px;">
+                <table>
+                  <caption>지폐별 원화 감각</caption>
+                  <thead>
+                    <tr><th scope="col">동</th><th scope="col" class="num">원</th></tr>
+                  </thead>
+                  <tbody id="noteBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ 여행 경비 ============ -->
+        <section class="panel" id="panel-trip" role="tabpanel" aria-labelledby="tab-trip" tabindex="0" hidden>
+          <div class="chips" aria-label="경비 수준 프리셋">
+            <button class="chip" type="button" data-preset="budget">알뜰</button>
+            <button class="chip" type="button" data-preset="normal" aria-pressed="true">보통</button>
+            <button class="chip" type="button" data-preset="easy">여유</button>
+            <span class="disclosure" style="margin:6px 0 0;">프리셋은 출발점일 뿐입니다. 아래 값을 직접 고치세요.</span>
+          </div>
+
+          <div class="calc-grid">
+            <div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="ppl">인원 (명)</label>
+                  <input id="ppl" type="number" min="1" step="1" value="2">
+                </div>
+                <div class="field">
+                  <label for="days">일수 (일)</label>
+                  <input id="days" type="number" min="1" step="1" value="4">
+                </div>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="roomRate">숙박 1박 요금 (동)</label>
+                  <input id="roomRate" type="number" min="0" step="50000" value="1500000">
+                </div>
+                <div class="field">
+                  <label for="rooms">방 수</label>
+                  <input id="rooms" type="number" min="1" step="1" value="1">
+                </div>
+              </div>
+              <div class="field">
+                <label for="foodDay">식비 — 1인 1일 (동)</label>
+                <input id="foodDay" type="number" min="0" step="10000" value="250000">
+              </div>
+              <div class="field">
+                <label for="moveDay">교통 — 1인 1일, 그랩 포함 (동)</label>
+                <input id="moveDay" type="number" min="0" step="10000" value="80000">
+              </div>
+              <div class="field">
+                <label for="actPpl">액티비티·입장료 — 1인 합계 (동)</label>
+                <input id="actPpl" type="number" min="0" step="10000" value="200000">
+              </div>
+              <div class="field">
+                <label for="shopTotal">쇼핑·기타 — 전체 합계 (동)</label>
+                <input id="shopTotal" type="number" min="0" step="50000" value="800000">
+              </div>
+            </div>
+
+            <div>
+              <div class="result">
+                <div class="r-label">총 경비</div>
+                <div class="r-big" id="tripTotal">0원</div>
+                <div class="r-sub" id="tripVnd">0동</div>
+                <div class="rows">
+                  <div class="row"><span class="k">1인당</span><span class="v" id="tripPerPerson">-</span></div>
+                  <div class="row"><span class="k">1인 1일</span><span class="v" id="tripPerDay">-</span></div>
+                  <div class="row"><span class="k">숙박 일수</span><span class="v" id="tripNights">-</span></div>
+                </div>
+              </div>
+
+              <div class="card" style="margin-top:14px;box-shadow:none;">
+                <h3 style="font-size:.92rem;margin-bottom:10px;">항목별 (전체 인원 기준)</h3>
+                <div class="rows">
+                  <div class="row"><span class="k">숙박</span><span class="v" id="bStay">-</span></div>
+                  <div class="row"><span class="k">식비</span><span class="v" id="bFood">-</span></div>
+                  <div class="row"><span class="k">교통</span><span class="v" id="bMove">-</span></div>
+                  <div class="row"><span class="k">액티비티·입장료</span><span class="v" id="bAct">-</span></div>
+                  <div class="row"><span class="k">쇼핑·기타</span><span class="v" id="bShop">-</span></div>
+                  <div class="row total"><span class="k">합계</span><span class="v" id="bTripTotal">-</span></div>
+                </div>
+              </div>
+              <p class="disclosure">항공권은 포함되지 않습니다. 숙박은 (일수 − 1)박으로 계산합니다.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ 소싱 ============ -->
+        <section class="panel" id="panel-src" role="tabpanel" aria-labelledby="tab-src" tabindex="0" hidden>
+          <div class="chips" id="srcCurChips" aria-label="단가 통화">
+            <button class="chip" type="button" data-cur="VND" aria-pressed="true">베트남 동 (VND)</button>
+            <button class="chip" type="button" data-cur="USD" aria-pressed="false">달러 (USD)</button>
+          </div>
+
+          <div class="calc-grid">
+            <div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="srcPrice" id="srcPriceLabel">개당 단가 (VND)</label>
+                  <input id="srcPrice" type="number" min="0" step="1000" value="120000">
+                </div>
+                <div class="field">
+                  <label for="srcQty">발주 수량 (개)</label>
+                  <input id="srcQty" type="number" min="1" step="1" value="300">
+                </div>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="srcShip">국제 물류·통관비 (총 원)</label>
+                  <input id="srcShip" type="number" min="0" step="10000" value="450000">
+                </div>
+                <div class="field" id="usdField" hidden>
+                  <label for="srcUsdKrw">환율 (1 USD당 원)</label>
+                  <input id="srcUsdKrw" type="number" min="0" step="1" value="1343">
+                </div>
+                <div class="field">
+                  <label for="srcTariffRate">관세율 (%)</label>
+                  <input id="srcTariffRate" type="number" min="0" max="100" step="0.5" value="0">
+                </div>
+              </div>
+
+              <div class="chips" id="tariffChips" aria-label="관세율 프리셋" style="margin-top:2px;">
+                <button class="chip" type="button" data-rate="0" aria-pressed="true">한-베 FTA CO (0%)</button>
+                <button class="chip" type="button" data-rate="8" aria-pressed="false">일반 공산품 (8%)</button>
+                <button class="chip" type="button" data-rate="13" aria-pressed="false">의류 기본 (13%)</button>
+              </div>
+
+              <div class="field-row" style="margin-top:12px;">
+                <div class="field">
+                  <label for="srcVat">부가세 (%)</label>
+                  <input id="srcVat" type="number" min="0" max="30" step="1" value="10">
+                </div>
+                <div class="field">
+                  <label for="srcFee">판매 수수료 (%)</label>
+                  <input id="srcFee" type="number" min="0" max="50" step="0.5" value="11">
+                </div>
+              </div>
+              <div class="field">
+                <label for="srcSell">한국 판매가 (원)</label>
+                <input id="srcSell" type="number" min="0" step="100" value="24900">
+              </div>
+            </div>
+
+            <div>
+              <div class="result">
+                <div class="r-label">개당 최종 입고 원가</div>
+                <div class="r-big" id="unitLanded">0원</div>
+                <div class="r-sub" id="unitLandedSub">관세·부가세·물류 포함</div>
+                <div class="rows">
+                  <div class="row"><span class="k">개당 순이익</span><span class="v" id="unitProfit">-</span></div>
+                  <div class="row"><span class="k">판매가 대비 마진</span><span class="v" id="marginRate">-</span></div>
+                  <div class="row"><span class="k">총 투자금</span><span class="v" id="totalInvest">-</span></div>
+                  <div class="row"><span class="k">전체 예상 순이익</span><span class="v" id="totalProfit">-</span></div>
+                </div>
+              </div>
+
+              <div class="card" style="margin-top:14px;box-shadow:none;">
+                <h3 style="font-size:.92rem;margin-bottom:10px;">비용 상세 (전체 수량 기준)</h3>
+                <div class="rows">
+                  <div class="row"><span class="k">상품 매입가</span><span class="v" id="bGoods">-</span></div>
+                  <div class="row"><span class="k">물류·통관비</span><span class="v" id="bSrcShip">-</span></div>
+                  <div class="row"><span class="k">관세</span><span class="v" id="bTariff">-</span></div>
+                  <div class="row"><span class="k">부가세 (공제 전)</span><span class="v" id="bVat">-</span></div>
+                  <div class="row total"><span class="k">총 입고 비용</span><span class="v" id="bLanded">-</span></div>
+                </div>
+              </div>
+              <p class="disclosure">참고용입니다. 실제 통관은 품목 HS코드와 원산지증명서(한-베 FTA) 유무에 따라 관세율이 달라지고, 부가세는 매입세액 공제로 돌려받을 수 있습니다.</p>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       [광고 자리 · 계산기 중단]
+       <ins class="adsbygoogle" style="display:block"
+            data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+            data-ad-slot="8888888888"
+            data-ad-format="auto"
+            data-full-width-responsive="true"></ins>
+       <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+       ============================================================ -->
+  <aside class="ad-slot" aria-label="광고">
+    <div class="ad-box"><strong>광고 영역</strong>애드센스 승인 후 이 자리에 배너가 들어갑니다.</div>
+  </aside>
+
+  <section class="section">
+    <div class="wrap prose">
+      <h2>계산기를 이렇게 쓰세요</h2>
+
+      <h3>1. 환율 — “이게 얼마지?”를 없애기</h3>
+      <p>베트남 동은 0이 많아 50,000동과 500,000동을 순간적으로 헷갈리기 쉽습니다.
+      이 계산기에 동 금액을 넣으면 원화가 바로 나오고, 아래 표에서 자주 쓰는 지폐 단위를 한 번에 볼 수 있습니다.
+      환율은 직접 고칠 수 있으니, 환전소에서 본 실제 환율을 넣으면 그날 조건으로 계산됩니다.</p>
+
+      <h3>2. 여행 경비 — 숙박·식비·교통을 나눠서</h3>
+      <p>여행 경비는 항목을 나눠야 감이 잡힙니다. 숙박은 (일수 − 1)박으로 계산하고,
+      식비와 교통은 1인 1일 기준으로 넣습니다. 액티비티와 쇼핑은 전체 합계로 넣으면
+      “1인당 얼마”가 자동으로 나옵니다. 항공권은 포함되지 않으니 따로 더하세요.</p>
+      <p>호치민 물가 감각은 <a href="restaurants.html">맛집 가이드</a>의 표를 참고하세요.
+      쌀국수 한 그릇 75,000~100,000동, 반미 61,000~78,000동, 커피 35,000~75,000동이 2026년 12월 기준선입니다.</p>
+
+      <h3>3. 소싱 원가 — 사입해서 팔 때 남는지</h3>
+      <p>베트남에서 사입해 한국에서 팔 때 실제로 남는 금액은 개당 단가가 아니라 <strong>입고 원가</strong>로 결정됩니다.
+      물류·통관비, 관세, 부가세가 붙고, 판매할 때는 플랫폼 수수료가 빠집니다.
+      이 계산기는 그 네 가지를 한 번에 넣어 개당 순이익과 마진을 보여 줍니다.</p>
+      <ul>
+        <li>한-베 FTA 원산지증명서(CO)가 있으면 대부분 0%지만, 품목에 따라 다릅니다.</li>
+        <li>부가세 10%는 매입세액 공제로 돌려받을 수 있어 실제 비용은 관세와 물류비 쪽이 큽니다.</li>
+        <li>판매가에서 수수료를 뺀 금액이 입고 원가보다 커야 남습니다.</li>
+      </ul>
+
+      <div class="note">
+        <p><strong>입력값은 이 브라우저에만 저장됩니다.</strong> 서버로 보내지 않고, 쿠키도 쓰지 않습니다.
+        브라우저 저장 공간을 지우면 값도 함께 사라집니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>계산해 봤다면, 준비물도 챙기세요</h2>
+        <p>여행이든 사입이든, 현지에서 사면 더 비싸거나 구하기 어려운 것들입니다.</p>
+      </div>
+      <div class="grid cols-2">
+        <!-- 제휴 링크: href="#affiliate-link" 를 실제 제휴 URL로 바꾸세요. -->
+        <div class="affil">
+          <span class="kind">통신</span>
+          <h3>베트남 eSIM</h3>
+          <p>도착 즉시 데이터. 그랩과 지도를 바로 켤 수 있습니다. 한국 유심을 그대로 두어 은행 인증 문자도 받습니다.</p>
+          <a class="go" href="#affiliate-link" rel="sponsored nofollow noopener">제휴 링크 자리 →</a>
+        </div>
+        <div class="affil">
+          <span class="kind">전원</span>
+          <h3>멀티 어댑터·USB 멀티 충전기</h3>
+          <p>220V라 변압기는 필요 없지만, 숙소 콘센트가 부족할 때가 많습니다. 하나로 여러 기기를 충전하세요.</p>
+          <a class="go" href="#affiliate-link" rel="sponsored nofollow noopener">제휴 링크 자리 →</a>
+        </div>
+        <div class="affil">
+          <span class="kind">셀러</span>
+          <h3>택배박스·에어캡 포장용품</h3>
+          <p>사입해서 팔 때 포장비가 마진을 갉아먹습니다. 규격 박스를 미리 사 두면 개당 원가가 내려갑니다.</p>
+          <a class="go" href="#affiliate-link" rel="sponsored nofollow noopener">제휴 링크 자리 →</a>
+        </div>
+        <div class="affil">
+          <span class="kind">셀러</span>
+          <h3>라벨 프린터·전자저울</h3>
+          <p>운송장 출력과 무게 계측은 반복 작업입니다. 계산기에 넣은 물류비를 실제 값으로 맞추려면 저울이 필요합니다.</p>
+          <a class="go" href="#affiliate-link" rel="sponsored nofollow noopener">제휴 링크 자리 →</a>
+        </div>
+      </div>
+      <p class="disclosure">이 사이트는 쿠팡 파트너스 등 제휴 마케팅 링크를 포함합니다. 링크를 통해 구매가 이루어지면 운영자가 수수료를 받을 수 있고, 구매 가격은 달라지지 않습니다.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>계산기 질문</h2>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>환율은 어디서 가져온 건가요?</summary>
+          <div class="a">2026년 12월 18일 기준 시장 환율(1원 ≈ 19.4동)을 기본값으로 넣었습니다. 환율은 하루에도 바뀌므로, 실제 환전할 때는 은행이나 환전소 시세판을 보고 위쪽 “적용 환율” 칸을 직접 고쳐 쓰세요.</div>
+        </details>
+        <details>
+          <summary>여행 경비에 항공권이 포함되나요?</summary>
+          <div class="a">포함되지 않습니다. 숙박·식비·교통·액티비티·쇼핑만 계산합니다. 항공권과 여행자보험은 따로 더해 주세요.</div>
+        </details>
+        <details>
+          <summary>소싱 계산기의 관세율은 무엇을 넣어야 하나요?</summary>
+          <div class="a">한-베 FTA 원산지증명서(CO)가 있으면 대부분 0%입니다. CO가 없으면 일반세율이 붙고, 의류처럼 품목별로 다른 경우가 있습니다. 정확한 세율은 품목 HS코드로 관세청에 확인해야 합니다.</div>
+        </details>
+        <details>
+          <summary>입력한 값이 저장되나요?</summary>
+          <div class="a">네, 이 브라우저의 저장 공간에만 남습니다. 다른 기기나 다른 사람에게는 보이지 않고, 브라우저 데이터를 지우면 함께 사라집니다.</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="foot-in">
+    <p class="foot-brand">호치민 생활노트</p>
+    <p class="foot-note">
+      호치민을 여행하고 사는 사람을 위해 맛집·생활정보·계산기를 정리합니다.
+      계산 결과는 참고용이며, 실제 환율·관세·요금은 거래 시점과 조건에 따라 달라집니다.
+    </p>
+    <nav class="foot-nav" aria-label="바닥글 메뉴">
+      <a href="index.html">홈</a>
+      <a href="restaurants.html">맛집</a>
+      <a href="living.html">여행·생활</a>
+      <a href="calculator.html">계산기</a>
+      <a href="about.html">사이트 소개</a>
+      <a href="privacy.html">개인정보처리방침</a>
+    </nav>
+    <p class="foot-fine">
+      이 사이트는 쿠팡 파트너스 등 제휴 마케팅 링크와 광고를 포함합니다. 제휴 링크를 통해 구매가 이루어지면 운영자가 수수료를 받을 수 있으며,
+      이용자가 지불하는 금액에는 영향이 없습니다.
+    </p>
+    <p class="foot-fine">© 2026 호치민 생활노트. 직접 확인해 작성한 내용이며, 무단 전재는 삼가 주세요.</p>
+  </div>
+</footer>
+
+<script src="calc.js"></script>
+</body>
+</html>

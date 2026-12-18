@@ -1,0 +1,12 @@
+# 호치민 생활노트 — 검색엔진 수집 정책
+# 배포 후 YOUR-DOMAIN.com 을 실제 도메인으로 바꾸세요.
+
+User-agent: *
+Allow: /
+Disallow: /README.md
+
+# 네이버 검색 수집 허용 (명시)
+User-agent: Yeti
+Allow: /
+
+Sitemap: https://5h93.github.io/sitemap.xml
