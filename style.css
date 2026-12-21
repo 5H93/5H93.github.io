@@ -1079,3 +1079,163 @@ td strong { font-weight: 700; }
   a.card, .chip, .tab, .btn { transition: none; }
   a.card:hover { transform: none; }
 }
+
+
+/* ---------- 여행 체크리스트 ---------- */
+
+.ck-head {
+  padding: 16px 18px;
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--line);
+}
+.ck-head-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.ck-label {
+  margin: 0 0 2px;
+  color: var(--muted);
+  font-size: .78rem;
+  font-weight: 700;
+}
+.ck-count {
+  margin: 0;
+  color: var(--text);
+  font-size: .92rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.ck-pct {
+  color: var(--brand);
+  font-size: 1.8rem;
+  font-weight: 800;
+  letter-spacing: -.03em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.ck-track {
+  height: 12px;
+  border-radius: 999px;
+  background: var(--line);
+  overflow: hidden;
+}
+.ck-fill {
+  display: block;
+  width: 0%;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--brand), var(--accent));
+  transition: width .25s ease;
+}
+.ck-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.ck-btn {
+  min-height: 42px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--brand);
+  color: #fff;
+  font-family: inherit;
+  font-size: .86rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+.ck-btn:hover { background: var(--brand-ink); }
+.ck-btn.ghost {
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  color: var(--text-soft);
+}
+.ck-btn.ghost:hover { border-color: var(--brand); color: var(--brand); }
+.ck-btn.copied { background: var(--accent); }
+.ck-note {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: .74rem;
+  line-height: 1.5;
+}
+.ck-tab-n {
+  display: inline-block;
+  margin-left: 4px;
+  font-size: .72rem;
+  opacity: .8;
+  font-variant-numeric: tabular-nums;
+}
+.ck-sec-title {
+  margin: 0 0 4px;
+  font-size: 1.05rem;
+  letter-spacing: -.02em;
+}
+.ck-sec-lead {
+  margin: 0 0 14px;
+  color: var(--muted);
+  font-size: .86rem;
+  line-height: 1.6;
+}
+.ck-list { display: grid; gap: 8px; margin-bottom: 18px; }
+.ck-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 11px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg);
+  cursor: pointer;
+}
+.ck-item:has(input:checked) {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.ck-item input[type="checkbox"] {
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  margin: 1px 0 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+.ck-body { flex: 1; min-width: 0; }
+.ck-name {
+  display: block;
+  color: var(--text);
+  font-size: .92rem;
+  font-weight: 700;
+  line-height: 1.45;
+  cursor: pointer;
+}
+.ck-item input:checked ~ .ck-body .ck-name {
+  text-decoration: line-through;
+  text-decoration-color: var(--muted);
+  color: var(--muted);
+}
+.ck-sub {
+  margin: 3px 0 0;
+  color: var(--muted);
+  font-size: .79rem;
+  line-height: 1.55;
+}
+.ck-links {
+  margin: 5px 0 0;
+  font-size: .78rem;
+  line-height: 1.55;
+}
+.ck-links a { font-weight: 700; }
+.ck-affil-head {
+  margin: 20px 0 10px;
+  padding-top: 16px;
+  border-top: 1px dashed var(--line);
+  font-size: .98rem;
+  letter-spacing: -.02em;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ck-fill { transition: none; }
+}
