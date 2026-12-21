@@ -175,6 +175,18 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://5h93.github.io/michelin-dining.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://5h93.github.io/itinerary-4n5d.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://5h93.github.io/sourcing-guide.html</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
