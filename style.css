@@ -882,6 +882,142 @@ td strong { font-weight: 700; }
 .pos { color: var(--accent); }
 .neg { color: var(--brand); }
 
+/* ---------- 총예산 계산기 ---------- */
+
+.bc-form { display: grid; gap: 16px; }
+.bc-group { padding-top: 14px; border-top: 1px dashed var(--line); }
+.bc-group:first-child { padding-top: 0; border-top: 0; }
+.bc-group h3 {
+  margin: 0 0 10px;
+  font-size: .95rem;
+  letter-spacing: -.02em;
+}
+.bc-group .label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--muted);
+  font-size: .8rem;
+  font-weight: 600;
+}
+
+.bc-exp-list { display: grid; gap: 7px; }
+.bc-exp {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 9px 11px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface-2);
+  cursor: pointer;
+}
+.bc-exp:has(input:checked) {
+  border-color: var(--brand);
+  background: var(--brand-soft);
+}
+.bc-exp input[type="checkbox"] {
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  margin: 2px 0 0;
+  accent-color: var(--brand);
+}
+.bc-exp-main { flex: 1; min-width: 0; }
+.bc-exp-name {
+  display: block;
+  font-size: .88rem;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.4;
+}
+.bc-exp-sub {
+  display: block;
+  margin-top: 2px;
+  font-size: .74rem;
+  color: var(--muted);
+  line-height: 1.45;
+}
+.bc-exp-price {
+  flex: 0 0 auto;
+  font-size: .78rem;
+  font-weight: 700;
+  color: var(--text-soft);
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 520px) {
+  .bc-exp { flex-wrap: wrap; }
+  .bc-exp-price {
+    flex-basis: 100%;
+    padding-left: 28px;
+    text-align: left;
+    white-space: normal;
+  }
+}
+
+.bc-bars {
+  display: grid;
+  gap: 10px;
+  margin: 14px 0 4px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, .16);
+}
+.bc-bar-row { display: grid; gap: 4px; }
+.bc-bar-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: .8rem;
+  font-variant-numeric: tabular-nums;
+}
+.bc-bar-head span:last-child { opacity: .86; text-align: right; }
+.bc-track {
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .12);
+  overflow: hidden;
+}
+.bc-fill { height: 100%; border-radius: 999px; }
+.bc-fill.c-stay { background: #e87561; }
+.bc-fill.c-food { background: #e6c15a; }
+.bc-fill.c-tour { background: #58c9b2; }
+.bc-fill.c-shop { background: #8fb4ff; }
+
+.bc-copy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 46px;
+  margin-top: 16px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 11px;
+  background: #f6f2ea;
+  color: #1f1c19;
+  font-family: inherit;
+  font-size: .93rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+.bc-copy:hover { background: #ffffff; }
+.bc-copy.copied { background: #58c9b2; color: #10201c; }
+.bc-copy-note { margin: 8px 0 0; font-size: .73rem; opacity: .72; line-height: 1.5; }
+.bc-fallback {
+  width: 100%;
+  margin-top: 10px;
+  padding: 10px;
+  border: 1px solid rgba(255, 255, 255, .22);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, .08);
+  color: inherit;
+  font-family: inherit;
+  font-size: .78rem;
+  line-height: 1.55;
+}
+.bc-recs .affil[hidden] { display: none; }
+
 /* ---------- 푸터 ---------- */
 
 .site-foot {
