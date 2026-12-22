@@ -29,7 +29,7 @@
   }
   function rate() {
     var r = num("ratePer100", 0);
-    return r > 0 ? r : 5.15;
+    return r > 0 ? r : 5.11;
   }
 
   /* ---------- 환율 ---------- */
@@ -104,7 +104,7 @@
     var price = num("srcPrice", 0);
     var qty = Math.max(1, Math.round(num("srcQty", 1)));
     var ship = num("srcShip", 0);
-    var usdKrw = num("srcUsdKrw", 1343) > 0 ? num("srcUsdKrw", 1343) : 1343;
+    var usdKrw = num("srcUsdKrw", 1333) > 0 ? num("srcUsdKrw", 1333) : 1333;
     var tariffRate = num("srcTariffRate", 0) / 100;
     var vatRate = num("srcVat", 0) / 100;
     var sell = num("srcSell", 0);

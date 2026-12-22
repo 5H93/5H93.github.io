@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>베트남동 환율계산기 · 동 ↔ 원 계산 + 호치민 환전 가이드 (2026년 12월) | 호치민 생활노트</title>
-<meta name="description" content="베트남동 환율계산기로 동(VND)과 원(KRW)을 바로 변환하세요. 100동당 환율을 직접 넣을 수 있고 1만·5만·10만·30만·50만·100만·500만 동 원화 표와 '0 하나 떼고 반' 암산법, 호치민 환전 가이드까지 2026년 12월 기준으로 정리했습니다.">
+<meta name="description" content="베트남동 환율계산기로 동(VND)과 원(KRW)을 바로 변환하세요. 100동당 환율을 직접 넣을 수 있고 1만·5만·10만·30만·50만·100만·500만 동 원화 표와 '0 하나 떼고 반' 암산법, 호치민 환전 가이드까지 정리했습니다. 환율은 최신 시장 시세로 자동 반영됩니다.">
 <meta name="author" content="호치민 생활노트">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://5h93.github.io/vnd-calculator.html">
@@ -43,17 +43,17 @@
     {
       "@type": "Question",
       "name": "100만 동은 한국 돈으로 얼마인가요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "2026년 12월 18일 기준 환율 100동당 5.15원(1동 ≈ 0.0515원)으로 계산하면 1,000,000동은 51,500원입니다. 환율이 5.2원이면 52,000원이고, 실제 환전소 시세나 카드 적용 환율에 따라 몇 천 원 차이가 납니다. 위 계산기에 100동당 환율을 직접 넣으면 바로 확인할 수 있습니다." }
+      "acceptedAnswer": { "@type": "Answer", "text": "페이지에 자동 반영되는 최신 시장 환율(100동당 5.1원 안팎)로 계산하면 1,000,000동은 약 51,000~52,000원입니다. 환율이 5.2원이면 52,000원이고, 실제 환전소 시세나 카드 적용 환율에 따라 몇 천 원 차이가 납니다. 위 계산기에 100동당 환율을 직접 넣으면 바로 확인할 수 있습니다." }
     },
     {
       "@type": "Question",
       "name": "베트남 동 원화 '0 하나 떼고 반' 암산법은 어떻게 하나요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "동 금액에서 0을 하나 떼고(10으로 나누고) 절반으로 나누면 원화에 가깝습니다. 100,000동이면 10,000에서 반을 떼어 5,000원, 50,000동이면 2,500원, 30,000동이면 1,500원입니다. 실제 환율이 100동당 5.15원이라 이렇게 계산한 값은 약 3% 작습니다. 정확한 금액은 계산기에서 확인하세요." }
+      "acceptedAnswer": { "@type": "Answer", "text": "동 금액에서 0을 하나 떼고(10으로 나누고) 절반으로 나누면 원화에 가깝습니다. 100,000동이면 10,000에서 반을 떼어 5,000원, 50,000동이면 2,500원, 30,000동이면 1,500원입니다. 실제 환율이 100동당 5.1원 안팎이라 이렇게 계산한 값은 약 2% 작습니다. 정확한 금액은 계산기에서 확인하세요." }
     },
     {
       "@type": "Question",
       "name": "환율은 어떻게 바꿔 넣나요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "계산기 위의 '적용 환율 — 100동당 원' 칸에 은행·카드·환전소에서 확인한 100동당 원화 금액을 넣으면 아래 동↔원 환산과 빠른 환산 표에 바로 반영됩니다. 기본값은 2026년 12월 18일 기준 100동당 5.15원입니다." }
+      "acceptedAnswer": { "@type": "Answer", "text": "계산기 위의 '적용 환율 — 100동당 원' 칸에 은행·카드·환전소에서 확인한 100동당 원화 금액을 넣으면 아래 동↔원 환산과 빠른 환산 표에 바로 반영됩니다. 기본값은 접속할 때마다 오늘 시장 환율로 자동 반영되며, 직접 고친 값은 자동 갱신으로 덮어쓰지 않습니다." }
     },
     {
       "@type": "Question",
@@ -63,7 +63,7 @@
     {
       "@type": "Question",
       "name": "환율계산기에 넣은 금액이 서버로 전송되나요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "아니요. 이 계산기는 입력한 금액과 환율을 브라우저 안에서만 계산하며 서버로 보내거나 저장하지 않습니다. 새로고침하면 기본값으로 돌아갑니다." }
+      "acceptedAnswer": { "@type": "Answer", "text": "아니요. 이 계산기는 입력한 금액과 환율을 브라우저 안에서만 계산하며 서버로 보내거나 저장하지 않습니다. 최신 환율만 공개 환율 API에서 받아 브라우저에 잠시 캐시합니다. 새로고침하면 입력값은 기본값으로 돌아갑니다." }
     }
   ]
 }
@@ -102,8 +102,8 @@
         자주 쓰는 금액의 빠른 환산 표, 그리고 호치민에서 환전하는 요령을 한곳에 정리했습니다.
       </p>
       <div class="meta">
-        <span>2026년 12월 18일 기준</span>
-        <span>100동 ≈ 5.15원 (1동 ≈ 0.0515원)</span>
+        <span data-fx="badge-date">오늘 시장 환율 자동 반영 · 2026년 12월 22일 기준</span>
+        <span data-fx="badge-rate-100">100동 ≈ 5.11원 (1동 ≈ 0.0511원)</span>
         <span>입력값은 브라우저에서만 계산</span>
       </div>
     </div>
@@ -128,8 +128,8 @@
 
         <div class="calc-rate">
           <label for="vndRatePer100">적용 환율 — 100동당 원</label>
-          <input id="vndRatePer100" type="number" step="0.01" min="0" inputmode="decimal" value="5.15" aria-describedby="vndRateNote">
-          <p id="vndRateNote">2026년 12월 18일 기준 100동 ≈ 5.15원 (1동 ≈ 0.0515원 · 1원 ≈ 19.4동). 은행·카드·환전소 시세를 넣으면 아래 계산에 바로 반영됩니다.</p>
+          <input id="vndRatePer100" type="number" step="0.01" min="0" inputmode="decimal" value="5.11" aria-describedby="vndRateNote">
+          <p id="vndRateNote">오늘 시장 환율 자동 반영 (2026년 12월 22일 기준) · 100동 ≈ 5.11원 (1동 ≈ 0.0511원 · 1원 ≈ 19.6동). 은행·카드·환전소 시세를 넣으면 아래 계산에 바로 반영됩니다.</p>
         </div>
 
         <div class="calc-grid">
@@ -149,7 +149,7 @@
             </div>
             <div class="field" style="margin-top:14px;">
               <label for="krwAmount">한국 원 (KRW)</label>
-              <input id="krwAmount" type="number" inputmode="numeric" step="1000" value="5150">
+              <input id="krwAmount" type="number" inputmode="numeric" step="1000" value="5110">
             </div>
             <p class="disclosure">두 칸 중 아무 곳에나 넣으면 반대쪽이 바로 바뀝니다.</p>
           </div>
@@ -157,12 +157,12 @@
           <div>
             <div class="result" aria-live="polite">
               <div class="r-label">환산 결과</div>
-              <div class="r-big" id="vndResultBig">5,150원</div>
-              <div class="r-sub" id="vndResultSub">100,000동 = 5,150원</div>
+              <div class="r-big" id="vndResultBig">5,110원</div>
+              <div class="r-sub" id="vndResultSub">100,000동 = 5,110원</div>
               <div class="rows">
-                <div class="row"><span class="k">1동</span><span class="v" id="vndPerDong">0.0515원</span></div>
-                <div class="row"><span class="k">1만 동</span><span class="v" id="vndPer10k">515원</span></div>
-                <div class="row"><span class="k">1만 원</span><span class="v" id="vndPer10kKrw">194,175동</span></div>
+                <div class="row"><span class="k">1동</span><span class="v" id="vndPerDong">0.0511원</span></div>
+                <div class="row"><span class="k">1만 동</span><span class="v" id="vndPer10k">511원</span></div>
+                <div class="row"><span class="k">1만 원</span><span class="v" id="vndPer10kKrw">195,695동</span></div>
               </div>
             </div>
           </div>
@@ -176,21 +176,21 @@
     <div class="wrap prose">
 
       <h2 id="quick-table">1. 빠른 환산 표 — 1만 동부터 500만 동까지</h2>
-      <p>호치민에서 자주 쓰는 금액을 100동당 5.15원 기준으로 환산한 표입니다. 위 계산기의 환율을 바꾸면 아래 표도 같은 환율로 다시 계산됩니다.</p>
+      <p>호치민에서 자주 쓰는 금액을 오늘 시장 환율(100동당 <span data-fx="per100">5.11</span>원) 기준으로 환산한 표입니다. 위 계산기의 환율을 바꾸면 아래 표도 같은 환율로 다시 계산됩니다.</p>
       <div class="table-wrap">
         <table id="vndQuickTable">
-          <caption>2026년 12월 18일 기준 · 100동 ≈ 5.15원 · 실제 환전 시세에 따라 조금 달라짐</caption>
+          <caption id="vndQuickCaption">오늘 시장 환율 자동 반영 (2026년 12월 22일 기준) · 100동 ≈ 5.11원 · 실제 환전 시세에 따라 조금 달라짐</caption>
           <thead>
             <tr><th scope="col">베트남 동</th><th scope="col" class="num">정확 환산(참고)</th><th scope="col" class="num">"0 하나 떼고 반" 암산</th><th scope="col">호치민에서 이런 값</th></tr>
           </thead>
           <tbody>
-            <tr data-vnd="10000"><td>10,000동</td><td class="num js-won">515원</td><td class="num">500원</td><td>로컬 커피 한 잔, 시내버스 요금</td></tr>
-            <tr data-vnd="50000"><td>50,000동</td><td class="num js-won">2,575원</td><td class="num">2,500원</td><td>콩카페 연유 커피 한 잔, 노점 음식</td></tr>
-            <tr data-vnd="100000"><td>100,000동</td><td class="num js-won">5,150원</td><td class="num">5,000원</td><td>쌀국수 한 그릇, 짧은 그랩 바이크</td></tr>
-            <tr data-vnd="300000"><td>300,000동</td><td class="num js-won">15,450원</td><td class="num">15,000원</td><td>1군 마사지 60분, 시내 그랩카</td></tr>
-            <tr data-vnd="500000"><td>500,000동</td><td class="num js-won">25,750원</td><td class="num">25,000원</td><td>중급 호텔 1박, 공항 그랩카</td></tr>
-            <tr data-vnd="1000000"><td>1,000,000동</td><td class="num js-won">51,500원</td><td class="num">50,000원</td><td>1군 중급 호텔 1~2박, 5만 원권 1장</td></tr>
-            <tr data-vnd="5000000"><td>5,000,000동</td><td class="num js-won">257,500원</td><td class="num">250,000원</td><td>1주일 식비·교통, ATM 인출 한도 상한</td></tr>
+            <tr data-vnd="10000"><td>10,000동</td><td class="num js-won">511원</td><td class="num">500원</td><td>로컬 커피 한 잔, 시내버스 요금</td></tr>
+            <tr data-vnd="50000"><td>50,000동</td><td class="num js-won">2,555원</td><td class="num">2,500원</td><td>콩카페 연유 커피 한 잔, 노점 음식</td></tr>
+            <tr data-vnd="100000"><td>100,000동</td><td class="num js-won">5,110원</td><td class="num">5,000원</td><td>쌀국수 한 그릇, 짧은 그랩 바이크</td></tr>
+            <tr data-vnd="300000"><td>300,000동</td><td class="num js-won">15,330원</td><td class="num">15,000원</td><td>1군 마사지 60분, 시내 그랩카</td></tr>
+            <tr data-vnd="500000"><td>500,000동</td><td class="num js-won">25,550원</td><td class="num">25,000원</td><td>중급 호텔 1박, 공항 그랩카</td></tr>
+            <tr data-vnd="1000000"><td>1,000,000동</td><td class="num js-won">51,100원</td><td class="num">50,000원</td><td>1군 중급 호텔 1~2박, 5만 원권 1장</td></tr>
+            <tr data-vnd="5000000"><td>5,000,000동</td><td class="num js-won">255,500원</td><td class="num">250,000원</td><td>1주일 식비·교통, ATM 인출 한도 상한</td></tr>
           </tbody>
         </table>
       </div>
@@ -198,7 +198,7 @@
       <div class="note ok">
         <p><strong>"0 하나 떼고 반" 암산법.</strong> 동 금액에서 0을 하나 떼고(10으로 나누기) 그 절반을 원화로 잡으면 됩니다.
         100,000동 → 0을 떼면 10,000 → 반은 5,000원. 50,000동 → 2,500원, 30,000동 → 1,500원입니다.
-        실제 기준(100동당 5.15원)은 이보다 약 3% 크니, 큰돈은 계산기에서 정확히 확인하세요.</p>
+        실제 기준(100동당 <span data-fx="per100">5.11</span>원)은 이보다 약 <span data-fx="gap-pct">2.2%</span> 크니, 큰 돈은 계산기에서 정확히 확인하세요.</p>
       </div>
 
       <h2 id="exchange-guide">2. 호치민 환전 가이드 — 링크 모음</h2>
@@ -213,9 +213,9 @@
 
       <h2 id="how-to-use">3. 계산기 사용법</h2>
       <ol>
-        <li><strong>환율 확인</strong> — 은행 앱, 카드사 앱, 또는 벤탄 금은방 시세판에서 <em>100동당 원</em> 금액을 확인해 맨 위 칸에 넣습니다. 100동당 5.15원이면 1동 = 0.0515원입니다.</li>
+        <li><strong>환율 확인</strong> — 은행 앱, 카드사 앱, 또는 벤탄 금은방 시세판에서 <em>100동당 원</em> 금액을 확인해 맨 위 칸에 넣습니다. 예를 들어 100동당 5.11원이면 1동 = 0.0511원입니다.</li>
         <li><strong>동 금액 입력</strong> — 동 칸에 금액을 넣거나 1만·5만·10만·30만·50만·100만·500만 동 버튼을 누릅니다. 원화가 바로 계산됩니다.</li>
-        <li><strong>원화 → 동도 가능</strong> — 원 칸에 금액을 넣으면 반대쪽 동 금액이 바뀝니다. 예를 들어 5만 원은 100동당 5.15원 기준 약 970,874동입니다.</li>
+        <li><strong>원화 → 동도 가능</strong> — 원 칸에 금액을 넣으면 반대쪽 동 금액이 바뀝니다. 예를 들어 5만 원은 100동당 <span data-fx="per100">5.11</span>원 기준 약 <span data-fx="vnd-from-50k-krw">978,474동</span>입니다.</li>
         <li><strong>지폐 감각 익히기</strong> — 500,000동과 50,000동, 200,000동과 20,000동은 0의 개수가 비슷해 헷갈리기 쉽습니다. 계산기로 몇 번 바꿔 보면 감각이 금방 붙습니다.</li>
       </ol>
 
@@ -276,15 +276,15 @@
       <div class="faq">
         <details open>
           <summary>100만 동은 한국 돈으로 얼마인가요?</summary>
-          <div class="a">2026년 12월 18일 기준 환율 100동당 5.15원(1동 ≈ 0.0515원)으로 계산하면 1,000,000동은 51,500원입니다. 환율이 5.2원이면 52,000원이고, 실제 환전소 시세나 카드 적용 환율에 따라 몇 천 원 차이가 납니다. 위 계산기에 100동당 환율을 직접 넣으면 바로 확인할 수 있습니다.</div>
+          <div class="a">위 계산기에 자동 반영된 최신 시장 환율(100동당 <span data-fx="per100">5.11</span>원, <span data-fx="date">2026년 12월 22일</span> 기준)로 계산하면 1,000,000동은 <span data-fx="won-million">51,100원</span>입니다. 환율이 5.2원이면 52,000원이고, 실제 환전소 시세나 카드 적용 환율에 따라 몇 천 원 차이가 납니다. 위 계산기에 100동당 환율을 직접 넣으면 바로 확인할 수 있습니다.</div>
         </details>
         <details>
           <summary>베트남 동 원화 '0 하나 떼고 반' 암산법은 어떻게 하나요?</summary>
-          <div class="a">동 금액에서 0을 하나 떼고(10으로 나누고) 절반으로 나누면 원화에 가깝습니다. 100,000동이면 10,000에서 반을 떼어 5,000원, 50,000동이면 2,500원, 30,000동이면 1,500원입니다. 실제 환율이 100동당 5.15원이라 이렇게 계산한 값은 약 3% 작습니다. 정확한 금액은 계산기에서 확인하세요.</div>
+          <div class="a">동 금액에서 0을 하나 떼고(10으로 나누고) 절반으로 나누면 원화에 가깝습니다. 100,000동이면 10,000에서 반을 떼어 5,000원, 50,000동이면 2,500원, 30,000동이면 1,500원입니다. 실제 환율이 100동당 <span data-fx="per100">5.11</span>원이라 이렇게 계산한 값은 약 <span data-fx="gap-pct">2.2%</span> 작습니다. 정확한 금액은 계산기에서 확인하세요.</div>
         </details>
         <details>
           <summary>환율은 어떻게 바꿔 넣나요?</summary>
-          <div class="a">계산기 위의 '적용 환율 — 100동당 원' 칸에 은행·카드·환전소에서 확인한 100동당 원화 금액을 넣으면 아래 동↔원 환산과 빠른 환산 표에 바로 반영됩니다. 기본값은 2026년 12월 18일 기준 100동당 5.15원입니다.</div>
+          <div class="a">계산기 위의 '적용 환율 — 100동당 원' 칸에 은행·카드·환전소에서 확인한 100동당 원화 금액을 넣으면 아래 동↔원 환산과 빠른 환산 표에 바로 반영됩니다. 기본값은 접속할 때마다 오늘 시장 환율로 자동 반영되며(기준일 <span data-fx="date">2026년 12월 22일</span>), 직접 고친 값은 자동 갱신으로 덮어쓰지 않습니다.</div>
         </details>
         <details>
           <summary>호치민에서 베트남 동으로 바꾸는 가장 좋은 방법은 무엇인가요?</summary>
@@ -292,7 +292,7 @@
         </details>
         <details>
           <summary>환율계산기에 넣은 금액이 서버로 전송되나요?</summary>
-          <div class="a">아니요. 이 계산기는 입력한 금액과 환율을 브라우저 안에서만 계산하며 서버로 보내거나 저장하지 않습니다. 새로고침하면 기본값으로 돌아갑니다.</div>
+          <div class="a">아니요. 이 계산기는 입력한 금액과 환율을 브라우저 안에서만 계산하며 서버로 보내거나 저장하지 않습니다. 최신 환율만 공개 환율 API에서 받아 브라우저에 잠시 캐시합니다. 새로고침하면 입력값은 기본값으로 돌아갑니다.</div>
         </details>
       </div>
     </div>
@@ -302,7 +302,7 @@
     <div class="wrap">
       <div class="note">
         <p><strong>출처와 확인 시점.</strong>
-        기본 환율은 2026년 12월 18일 기준 100동 ≈ 5.15원(1동 ≈ 0.0515원)이며, <a href="calculator.html">계산기</a>와 같은 기준입니다.
+        기본 환율은 접속할 때마다 오늘 시장 환율(기준일 <span data-fx="date">2026년 12월 22일</span>)로 자동 반영되며(100동 ≈ <span data-fx="per100">5.11</span>원 · 1동 ≈ <span data-fx="per-dong">0.0511</span>원), <a href="calculator.html">계산기</a>와 같은 기준입니다.
         지폐·환전 정보는 <a href="exchange.html">호치민 환전·트래블카드·ATM 가이드</a>와 <a href="living.html#exchange">여행·생활 꿀정보</a>를 참고했습니다.
         환율은 매일 바뀌므로 실제 환전·결제 전에 은행·카드사·환전소 시세를 확인하세요.</p>
       </div>
@@ -389,6 +389,7 @@
   </div>
 </footer>
 
+<script src="rates.js"></script>
 <script>
 (function () {
   "use strict";
@@ -406,8 +407,8 @@
     return isFinite(v) ? v : fallback;
   };
   var rate = function () {
-    var r = num(rateEl, 5.15);
-    return r > 0 ? r : 5.15;
+    var r = num(rateEl, 5.11);
+    return r > 0 ? r : 5.11;
   };
   var syncing = false;
 

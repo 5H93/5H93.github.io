@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>호치민 환율·여행 경비·소싱 원가 계산기 (무료) | 호치민 생활노트</title>
-<meta name="description" content="베트남 동(VND)과 원화를 바로 바꾸는 환율 계산기, 인원·일수별 호치민 여행 경비 계산기, 베트남 사입 원가와 마진을 계산하는 소싱 계산기를 무료로 씁니다. 2026년 12월 환율 기준.">
+<meta name="description" content="베트남 동(VND)과 원화를 바로 바꾸는 환율 계산기, 인원·일수별 호치민 여행 경비 계산기, 베트남 사입 원가와 마진을 계산하는 소싱 계산기를 무료로 씁니다. 환율은 접속 시점의 최신 시장 환율로 자동 반영됩니다.">
 <meta name="author" content="호치민 생활노트">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://5h93.github.io/calculator.html">
@@ -67,8 +67,8 @@
         세 가지를 한 페이지에 담았습니다. 입력한 값은 이 브라우저에만 저장되고 어디로도 보내지 않습니다.
       </p>
       <div class="meta">
-        <span>2026년 12월 18일 환율 기준</span>
-        <span>1동 ≈ 0.0515원</span>
+        <span data-fx="badge-date">오늘 시장 환율 자동 반영 · 2026년 12월 22일 기준</span>
+        <span data-fx="badge-rate-dong">1동 ≈ 0.0511원</span>
         <span>입력값 자동 저장</span>
       </div>
     </div>
@@ -93,8 +93,8 @@
 
         <div class="calc-rate">
           <label for="ratePer100">적용 환율 — 100동당 원</label>
-          <input id="ratePer100" type="number" step="0.01" min="0" inputmode="decimal" value="5.15" aria-describedby="rateNote">
-          <p id="rateNote">2026년 12월 18일 기준 1동 ≈ 0.0515원 (1원 ≈ 19.4동). 직접 바꿔 넣으면 아래 계산에 바로 반영됩니다.</p>
+          <input id="ratePer100" type="number" step="0.01" min="0" inputmode="decimal" value="5.11" aria-describedby="rateNote">
+          <p id="rateNote">오늘 시장 환율 자동 반영 (2026년 12월 22일 기준) · 1동 ≈ 0.0511원 (1원 ≈ 19.6동). 직접 바꿔 넣으면 아래 계산에 바로 반영됩니다.</p>
         </div>
 
         <div class="tabs" role="tablist" aria-label="계산기 선택">
@@ -120,7 +120,7 @@
               </div>
               <div class="field" style="margin-top:14px;">
                 <label for="krwIn">한국 원 (KRW)</label>
-                <input id="krwIn" type="number" inputmode="numeric" step="1000" value="5150">
+                <input id="krwIn" type="number" inputmode="numeric" step="1000" value="5110">
               </div>
               <p class="disclosure">두 칸 중 아무 곳에나 넣으면 반대쪽이 자동으로 바뀝니다.</p>
             </div>
@@ -128,12 +128,12 @@
             <div>
               <div class="result">
                 <div class="r-label">환산 결과</div>
-                <div class="r-big" id="rateBig">5,150원</div>
-                <div class="r-sub" id="rateSub">100,000동 = 5,150원</div>
+                <div class="r-big" id="rateBig">5,110원</div>
+                <div class="r-sub" id="rateSub">100,000동 = 5,110원</div>
                 <div class="rows">
-                  <div class="row"><span class="k">1동</span><span class="v" id="perDong">0.0515원</span></div>
-                  <div class="row"><span class="k">1,000원</span><span class="v" id="perThousand">19,417동</span></div>
-                  <div class="row"><span class="k">1만 원</span><span class="v" id="perTenThousand">194,175동</span></div>
+                  <div class="row"><span class="k">1동</span><span class="v" id="perDong">0.0511원</span></div>
+                  <div class="row"><span class="k">1,000원</span><span class="v" id="perThousand">19,569동</span></div>
+                  <div class="row"><span class="k">1만 원</span><span class="v" id="perTenThousand">195,695동</span></div>
                 </div>
               </div>
 
@@ -253,7 +253,7 @@
                 </div>
                 <div class="field" id="usdField" hidden>
                   <label for="srcUsdKrw">환율 (1 USD당 원)</label>
-                  <input id="srcUsdKrw" type="number" min="0" step="1" value="1343">
+                  <input id="srcUsdKrw" type="number" min="0" step="1" value="1333">
                 </div>
                 <div class="field">
                   <label for="srcTariffRate">관세율 (%)</label>
@@ -407,7 +407,7 @@
       <div class="faq">
         <details open>
           <summary>환율은 어디서 가져온 건가요?</summary>
-          <div class="a">2026년 12월 18일 기준 시장 환율(1원 ≈ 19.4동)을 기본값으로 넣었습니다. 환율은 하루에도 바뀌므로, 실제 환전할 때는 은행이나 환전소 시세판을 보고 위쪽 “적용 환율” 칸을 직접 고쳐 쓰세요.</div>
+          <div class="a">이 페이지를 열 때마다 공개 시장 환율 API(open.er-api.com 1차, currency-api 2차)에서 오늘의 USD→KRW·USD→VND 시세를 받아 100동당 원화 환율(1동 ≈ <span data-fx="per-dong">0.0511</span>원)을 자동으로 계산해 넣습니다. 화면 위쪽에 기준일(<span data-fx="date">2026년 12월 22일</span>)이 표시되고, 받아 온 환율은 6시간 동안 브라우저에 캐시합니다. 실제 환전할 때는 은행이나 환전소 시세판을 보고 위쪽 “적용 환율” 칸을 직접 고쳐 쓰세요. 직접 고친 값은 자동 갱신으로 덮어쓰지 않습니다.</div>
         </details>
         <details>
           <summary>여행 경비에 항공권이 포함되나요?</summary>
@@ -505,5 +505,6 @@
 </footer>
 
 <script src="calc.js"></script>
+<script src="rates.js"></script>
 </body>
 </html>
