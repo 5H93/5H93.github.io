@@ -411,6 +411,7 @@ a.card:hover {
 /* ---------- 표 ---------- */
 
 .table-wrap {
+  margin: 16px 0 20px;
   overflow-x: auto;
   border: 1px solid var(--line);
   border-radius: var(--radius-sm);
@@ -422,22 +423,30 @@ table {
   width: 100%;
   border-collapse: collapse;
   font-size: .88rem;
+  line-height: 1.55;
   min-width: 480px;
+  word-break: keep-all;
+  overflow-wrap: break-word;
 }
 
 caption {
   caption-side: top;
   text-align: left;
-  padding: 12px 14px 0;
+  padding: 11px 14px 10px;
   color: var(--muted);
   font-size: .8rem;
+  line-height: 1.5;
+  word-break: keep-all;
+  overflow-wrap: break-word;
 }
 
 th, td {
-  padding: 10px 13px;
+  padding: 11px 13px;
+  line-height: 1.55;
   text-align: left;
   border-bottom: 1px solid var(--line);
   vertical-align: top;
+  text-wrap: pretty;
 }
 
 thead th {
@@ -445,14 +454,41 @@ thead th {
   color: var(--text-soft);
   font-size: .8rem;
   font-weight: 700;
-  white-space: nowrap;
+  line-height: 1.42;
+  white-space: normal;
+  text-wrap: balance;
+  border-bottom: 1px solid var(--line-strong);
   position: sticky;
   top: 0;
 }
 
 tbody tr:last-child td { border-bottom: 0; }
-td.num, th.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 td strong { font-weight: 700; }
+
+/* 첫 열이 너무 좁아 1~2글자씩 떨어지지 않도록 최소 폭 확보 */
+tbody td:first-child,
+tbody th:first-child {
+  min-width: 9em;
+  font-weight: 600;
+}
+
+/* 번호·인원처럼 첫 열이 짧은 라벨인 표 (/class="idx-col")는 최소 폭을 줄인다 */
+table.idx-col tbody td:first-child,
+table.idx-col tbody th:first-child {
+  min-width: 3.5em;
+  font-weight: 400;
+}
+
+/* 금액·숫자 셀: 숫자 정렬은 고정폭 숫자로, 줄바꿈은 공백 자리에서만 자연스럽게 */
+td.num, th.num { font-variant-numeric: tabular-nums; }
+
+@media (max-width: 560px) {
+  table { font-size: .84rem; }
+  caption { padding: 10px 11px 8px; }
+  th, td { padding: 9px 10px; }
+  tbody td:first-child,
+  tbody th:first-child { min-width: 8em; }
+}
 
 /* ---------- 본문 텍스트 ---------- */
 
